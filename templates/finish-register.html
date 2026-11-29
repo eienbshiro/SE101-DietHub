@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finish Registration - DietHub</title>
+  <link rel="stylesheet" href="finish-register-globals.css" />
+  <link rel="stylesheet" href="finish-register-style.css" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+  <div class="FINISH-REGISTER">
+    <div class="div">
+      <div class="overlap">
+        <div class="overlap-group">
+          <button id="generateButton" class="generatebuttontext">
+            <span class="text-wrapper">Generate&nbsp;&nbsp;</span><span class="span">&gt;</span>
+          </button>
+        </div>
+        <div class="activity-level-label">Activity Level<span class="required-asterisk">*</span></div>
+        <select id="activityLevel" class="activity-level" required>
+          <option value="" disabled selected>Select activity level</option>
+          <option value="Sedentary">Sedentary</option>
+          <option value="Lightly Active">Lightly Active</option>
+          <option value="Moderately Active">Moderately Active</option>
+          <option value="Very Active">Very Active</option>
+        </select>
+        <p class="activity-level-desc">
+          Choose your activity level. This helps personalize recommendations to match your lifestyle and exercise
+          routines.
+        </p>
+        <p class="dietary-pref-desc">
+          Select your preference from the options provided. This helps customize meal plans that align with your
+          eating habits and nutritional needs.
+        </p>
+        <div class="dietary-pref-label">Dietary Preference<span class="required-asterisk">*</span></div>
+        <select id="dietaryPreference" class="dietary-pref" required>
+          <option value="" disabled selected>Select dietary preference</option>
+          <option value="Vegetarian">Vegetarian</option>
+          <option value="Omnivore">Omnivore</option>
+          <option value="Vegan">Vegan</option>
+          <option value="Pescatarian">Pescatarian</option>
+        </select>
+
+        <div class="diseases-label">Diseases (if any)<span class="required-asterisk">*</span></div>
+
+<div class="dropdown-checkbox-wrapper" id="diseaseDropdown">
+  <div class="dropdown-header" id="dropdownHeader">Select diseases</div>
+  <div class="dropdown-list">
+    <label><input type="checkbox" name="diseases" value="Diabetes"> Diabetes</label>
+    <label><input type="checkbox" name="diseases" value="Acne"> Acne</label>
+    <label><input type="checkbox" name="diseases" value="Weight Gain"> Weight Gain</label>
+    <label><input type="checkbox" name="diseases" value="Hypertension"> Hypertension</label>
+    <label><input type="checkbox" name="diseases" value="Heart Disease"> Heart Disease</label>
+  </div>
+</div>
+
+        <p class="diseases-desc">
+          Please select any diseases or medical conditions you have. This information will help generate a personalized
+          meal plan tailored to your Diet needs.
+        </p>
+        <div class="age-label">Age<span class="required-asterisk">*</span></div>
+        <div class="gender-label">Gender<span class="required-asterisk">*</span></div>
+        <div class="height-label">Height(cm)<span class="required-asterisk">*</span></div>
+        <div class="weight-label">Weight(kg)<span class="required-asterisk">*</span></div>
+        <input type="number" id="age" class="age-field" required min="1" max="120" placeholder="Age">
+        <input type="number" id="height" class="height-field" required min="1" max="300" placeholder="Height">
+        <input type="number" id="weight" class="weight-field" required min="1" max="400" placeholder="Weight">
+        <select id="gender" class="gender-field" required>
+          <option value="" disabled selected>Gender</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+        </select>
+      </div>
+      <div class="overlap-group-2">
+        <img class="register-overlay" src="https://c.animaapp.com/m8r67no37lJ0dy/img/register-overlay.png" alt="Background overlay">
+        <label for="profilePicture" class="clicktoaddpfp">Click to add a profile picture.</label>
+        <input type="file" id="profilePicture" accept="image/*" style="display: none;">
+        <p class="p">Let's finish setting up your account.</p>
+        <p class="fillindetails-text">
+          Fill in your details into the necessary fields to receive a personalized meal plan generated
+          by DietHub, tailored to your dietary needs and lifestyle.
+        </p>
+        <div id="profilePicPreview" class="clicktoaddpfpbutton">
+          <i class="material-icons">camera_alt</i>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="finish-register-script.js"></script>
+</body>
+</html>

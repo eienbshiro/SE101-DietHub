@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Meal Recommender</title>
+</head>
+<body>
+    <div class="container">
+        <h1>HealtHub</h1>
+        <form method="POST">
+            <label for="gender">Gender:</label>
+            <select name="gender" id="gender" required>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+            
+            <label for="age">Age:</label>
+            <input type="number" name="age" id="age" required>
+            
+            <label for="height">Height (cm):</label>
+            <input type="number" name="height" id="height" required>
+            
+            <label for="activity">Activity Level:</label>
+            <select name="activity" id="activity" required>
+                <option value="Sedentary">Sedentary</option>
+                <option value="Lightly Active">Lightly Active</option>
+                <option value="Moderately Active">Moderately Active</option>
+                <option value="Active">Active</option>
+                <option value="Very Active">Very Active</option>
+            </select>
+            
+            <label for="diet">Dietary Preference:</label>
+            <select name="diet" id="diet" required>
+                <option value="Herbivore">Herbivore</option>
+                <option value="Omnivore">Omnivore</option>
+                <option value="Carnivore">Carnivore</option>
+            </select>
+
+            <button type="submit">Get Meal Suggestions</button>
+        </form>
+        {% if meals %}
+        <h2>Meal Suggestions:</h2>
+        <ul>
+            {% for meal in meals %}
+            <li>{{ meal['Food Item'] }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+</body>
+</html>

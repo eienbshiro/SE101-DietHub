@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DietHub - Results</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Kanit', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #181a18;
+            color: white;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: #181b18;
+            height: 120px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            padding: 0 124px;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: 800;
+        }
+
+        .logo-diet {
+            color: #28bf55;
+        }
+
+        .logo-hub {
+            color: white;
+        }
+
+        /* Profile Picture Styles */
+        .profile-pic {
+            width: 67px;
+            height: 66px;
+            background-color: white;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Kanit', sans-serif;
+            color: #00530f;
+            font-size: 15px;
+        }
+
+        /* Main Content Styles */
+        main {
+            padding: 32px 144px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 48px;
+        }
+
+        /* Meal Card Styles */
+        .meal-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .meal-card {
+            background-color: #202922;
+            border: 0.5px solid white;
+            border-radius: 32px;
+            padding: 8px 45px 45px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .meal-card h2 {
+            color: #28bf55;
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .meal-card p {
+            font-family: 'Kanit', sans-serif;
+            font-size: 1.5rem;
+            margin: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+        }
+
+        /* Expanded Card Styles */
+        .meal-card.expanded {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            height: 80%;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .meal-card.expanded p {
+            -webkit-line-clamp: unset;
+        }
+
+        /* Navigation Menu Styles */
+        .nav-menu {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 300px;
+            height: 100%;
+            background-color: #202922;
+            transition: right 0.3s ease;
+            z-index: 1001;
+        }
+
+        .nav-menu.open {
+            right: 0;
+        }
+
+        .nav-menu ul {
+            list-style-type: none;
+            padding: 0;
+            margin-top: 120px;
+        }
+
+        .nav-menu li {
+            padding: 20px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-menu li:hover {
+            background-color: #28bf55;
+        }
+
+        .nav-menu li.active {
+            background-color: #28bf55;
+        }
+
+        /* Overlay Styles */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <span class="logo-diet">Diet</span><span class="logo-hub">Hub</span>
+        </div>
+        <div class="profile-pic" id="profilePic">Account</div>
+    </header>
+
+    <main>
+        <h1>Results</h1>
+        <div class="meal-cards" id="mealCards">
+            <!-- Meal cards will be dynamically added here -->
+        </div>
+    </main>
+
+    <nav class="nav-menu" id="navMenu">
+        <ul>
+            <li data-page="update-details">Update Details</li>
+            <li data-page="results" class="active">Results</li>
+            <li data-page="logout">Log Out</li>
+        </ul>
+    </nav>
+
+    <div class="overlay" id="overlay"></div>
+
+    <script>
+        // Meal data
+        const mealData = [
+            {
+                title: "Breakfast",
+                description: "Lorem ipsum dolor sit amet. Qui dolores illum et aliquam excepturi ad libero eveniet vel neque maxime. Rem impedit deleniti ut deserunt libero et omnis minus et esse perspiciatis sed ducimus amet eos aliquam aspernatur qui deleniti quia."
+            },
+            {
+                title: "Lunch",
+                description: "Lorem ipsum dolor sit amet. Qui dolores illum et aliquam excepturi ad libero eveniet vel neque maxime. Rem impedit deleniti ut deserunt libero et omnis minus et esse perspiciatis sed ducimus amet eos aliquam aspernatur qui deleniti quia."
+            },
+            {
+                title: "Dinner",
+                description: "Lorem ipsum dolor sit amet. Qui dolores illum et aliquam excepturi ad libero eveniet vel neque maxime. Rem impedit deleniti ut deserunt libero et omnis minus et esse perspiciatis sed ducimus amet eos aliquam aspernatur qui deleniti quia."
+            },
+            {
+                title: "Snack",
+                description: "Lorem ipsum dolor sit amet. Qui dolores illum et aliquam excepturi ad libero eveniet vel neque maxime. Rem impedit deleniti ut deserunt libero et omnis minus et esse perspiciatis sed ducimus amet eos aliquam aspernatur qui deleniti quia."
+            }
+        ];
+
+        // DOM elements
+        const mealCardsContainer = document.getElementById('mealCards');
+        const profilePic = document.getElementById('profilePic');
+        const navMenu = document.getElementById('navMenu');
+        const overlay = document.getElementById('overlay');
+
+        // Create meal cards
+        mealData.forEach(meal => {
+            const card = document.createElement('div');
+            card.className = 'meal-card';
+            card.innerHTML = `
+                <h2>${meal.title}</h2>
+                <p>${meal.description}</p>
+            `;
+            card.addEventListener('click', () => toggleCardExpansion(card));
+            mealCardsContainer.appendChild(card);
+        });
+
+        // Toggle card expansion
+        function toggleCardExpansion(card) {
+            card.classList.toggle('expanded');
+            overlay.style.display = card.classList.contains('expanded') ? 'block' : 'none';
+        }
+
+        // Close expanded card when clicking outside
+        overlay.addEventListener('click', () => {
+            const expandedCard = document.querySelector('.meal-card.expanded');
+            if (expandedCard) {
+                expandedCard.classList.remove('expanded');
+                overlay.style.display = 'none';
+            }
+        });
+
+        // Toggle navigation menu
+        profilePic.addEventListener('click', () => {
+            navMenu.classList.toggle('open');
+            overlay.style.display = navMenu.classList.contains('open') ? 'block' : 'none';
+        });
+
+        // Close navigation menu when clicking outside
+        overlay.addEventListener('click', () => {
+            navMenu.classList.remove('open');
+            overlay.style.display = 'none';
+        });
+
+        // Navigation menu item click handler
+        navMenu.querySelectorAll('li').forEach(item => {
+            item.addEventListener('click', () => {
+                // Remove active class from all items
+                navMenu.querySelectorAll('li').forEach(li => li.classList.remove('active'));
+                // Add active class to clicked item
+                item.classList.add('active');
+                // Here you can add logic to navigate to different pages
+                console.log(`Navigating to: ${item.dataset.page}`);
+                // Close the menu after selection
+                navMenu.classList.remove('open');
+                overlay.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
+
+

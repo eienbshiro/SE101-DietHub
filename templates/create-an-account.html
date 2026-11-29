@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create an Account - DiethHub</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="create-globals.css" />
+  <link rel="stylesheet" href="create-style.css" />
+</head>
+<body>
+  <div class="CREATE-AN-ACCOUNT">
+    <div class="div">
+      <div class="overlap-group">
+        <div class="overlap">
+          <div class="text-wrapper">Hub</div>
+          <div class="text-wrapper-2">Diet</div>
+          <p class="sign-up-to"><span class="span">Sign up to</span> <span class="text-wrapper-3">&nbsp;</span></p>
+        </div>
+        <p class="textbesidetorlink">By creating an account, you agree to the</p>
+        <p class="tor-hyperlink"><span class="text-wrapper-4">Terms of Service.</span></p>
+
+        <form id="signup-form" action="finish-register.html">
+          <div class="email-label">Email Address*</div>
+          <div class="email-field">
+            <input type="email" placeholder="Enter Email Address" required>
+          </div>
+
+          <div class="username-label">Username*</div>
+          <div class="username-field">
+            <input type="text" placeholder="Enter Username" required pattern="^[a-zA-Z0-9]+(-[a-zA-Z0-9]+)*$">
+          </div>
+
+          <div class="password-label">Password*</div>
+          <div class="password-field">
+            <input type="password" id="passwordInput" placeholder="Enter Password" required minlength="8">
+            <button type="button" id="togglePassword" class="toggle-password">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+
+          <p class="username-guide">
+            Username may only contain alphanumeric characters or single hyphens, and cannot begin or end with a hyphen.
+          </p>
+          <p class="password-guide">
+            Password should be at least 15 characters OR at least 8 characters including a number and a lowercase letter.
+          </p>
+
+          <button type="submit" class="contbuttontext-wrapper">
+            <p class="contbuttontext">
+              <span class="text-wrapper-5">Continue&nbsp;&nbsp; </span> <span class="text-wrapper-6">&gt;</span>
+            </p>
+          </button>
+        </form>
+
+        <div class="overlap-2">
+          <div class="already">Already have an account?</div>
+          <a href="sign-in.html" class="sign-in-hyperlink">Sign in.</a>
+        </div>
+      </div>
+      <div class="text-wrapper-7">Create a new account.</div>
+      <div class="overlap-3">
+        <img class="register-overlay" src="https://c.animaapp.com/m8prb5bt92GuHF/img/register-overlay.png" alt="Register Overlay" />
+        <p class="placeholdertext">
+          Diethub is a user friendly tool designed to make meal planning easier. 
+          It helps you plan your meals for breakfast, lunch, and dinner based on your preferences and Dieth. 
+          Whether you're trying to eat Diethier, stick to a routine, or just save time deciding what to eat, 
+          Diethub provides a simple way to organize your meals. With it's easy to use interface, 
+          you can create a meal plan that works for you without the hassle of figuring out what to eat every day.
+        </p>
+      </div>
+    </div>
+  </div>
+  <script src="create-script.js"></script>
+</body>
+</html>
+

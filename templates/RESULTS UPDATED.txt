@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diet Hub - Results</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css?family=Istok+Web:400|Kanit:400,700,800');
+        
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Istok Web', sans-serif;
+            background-color: #181a18;
+            color: white;
+        }
+        .container {
+            width: 1480px;
+            height: 1024px;
+            position: relative;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        .header {
+            position: absolute;
+            width: 1480px;
+            height: 120px;
+            top: 0;
+            left: 0;
+            background-color: #181b18;
+            box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+        }
+        .account-btn {
+            position: absolute;
+            width: 67px;
+            height: 66px;
+            top: 27px;
+            right: 58px;
+            background-color: white;
+            border-radius: 33px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            color: #00530f;
+            cursor: pointer;
+        }
+        .logo {
+            position: absolute;
+            top: 21px;
+            left: 124px;
+            font-family: 'Kanit', sans-serif;
+            font-weight: 800;
+            font-size: 48px;
+        }
+        .logo-diet {
+            color: #28bf55;
+        }
+        .logo-hub {
+            color: white;
+        }
+        .taskbar-line {
+            position: absolute;
+            width: 1480px;
+            height: 1px;
+            top: 120px;
+            left: 0;
+            background-color: #ffffff;
+        }
+        .page-title {
+            position: absolute;
+            top: 150px;
+            left: 76px;
+            font-family: 'Kanit', sans-serif;
+            font-weight: 700;
+            font-size: 48px;
+        }
+        .main-card {
+            position: absolute;
+            width: 1339px;
+            height: 727px;
+            top: 245px;
+            left: 76px;
+            background-color: #202922;
+            border-radius: 32px;
+            border: 0.5px solid white;
+            overflow: hidden;
+        }
+        .scrollable-content {
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #625454 #202922;
+        }
+        .scrollable-content::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .scrollable-content::-webkit-scrollbar-track {
+            background: #202922;
+        }
+        .scrollable-content::-webkit-scrollbar-thumb {
+            background-color: #625454;
+            border-radius: 4px;
+        }
+        .meal-suggestions {
+            height: 90px;
+            display: flex;
+            background-color: #202922;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+        .meal-suggestion {
+            flex: 0 0 329px;
+            padding: 30px 2px 0;
+            font-family: 'Kanit', sans-serif;
+            font-size: 28px;
+            white-space: nowrap;
+            text-align: center;
+        }
+        .separator {
+            height: 1px;
+            background-color: white;
+            position: sticky;
+            top: 1px;
+            z-index: 1;
+        }
+        .content-area {
+            display: flex;
+            min-height: 900px;
+            background-color: #343f36;
+        }
+        .meal-column {
+            flex: 0 0 329px;
+            min-height: 100%;
+            border-right: 1px solid white;
+            display: flex;
+            flex-direction: column;
+        }
+        .meal-column:last-child {
+            border-right: none;
+        }
+        .meal-box {
+            flex: 1;
+            min-height: 126px;
+            border-bottom: 1px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Kanit', sans-serif;
+            font-size: 18px;
+            padding: 10px;
+            text-align: center;
+        }
+        .meal-box:last-child {
+            border-bottom: none;
+        }
+        /* Navigation Menu Styles */
+        .nav-menu {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 300px;
+            height: 100%;
+            background-color: #202922;
+            transition: right 0.3s ease;
+            z-index: 1001;
+        }
+        .nav-menu.open {
+            right: 0;
+        }
+        .nav-menu ul {
+            list-style-type: none;
+            padding: 0;
+            margin-top: 120px;
+        }
+        .nav-menu li {
+            padding: 20px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .nav-menu li:hover {
+            background-color: #28bf55;
+        }
+        .nav-menu li.active {
+            background-color: #28bf55;
+        }
+        /* Overlay Styles */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="account-btn" id="accountBtn">Account</div>
+            <div class="logo">
+                <span class="logo-diet">Diet</span>
+                <span class="logo-hub">Hub</span>
+            </div>
+            <div class="taskbar-line"></div>
+        </header>
+        
+        <h1 class="page-title">Results</h1>
+        
+        <div class="main-card">
+            <div class="scrollable-content">
+                <div class="meal-suggestions" id="mealSuggestions"></div>
+                <div class="separator"></div>
+                <div class="content-area" id="contentArea"></div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="nav-menu" id="navMenu">
+        <ul>
+            <li data-page="update-details">Update Details</li>
+            <li data-page="results" class="active">Results</li>
+            <li data-page="logout">Log Out</li>
+        </ul>
+    </nav>
+
+    <div class="overlay" id="overlay"></div>
+
+    <script>
+        const mealSuggestions = [
+            "Breakfast",
+            "Lunch",
+            "Dinner",
+            "Snack" 
+        ];
+
+        const mealSuggestionsContainer = document.getElementById('mealSuggestions');
+        const contentArea = document.getElementById('contentArea');
+
+        // Populate meal suggestions and create columns
+        mealSuggestions.forEach((meal, index) => {
+            // Create meal suggestion header
+            const mealElement = document.createElement('div');
+            mealElement.className = 'meal-suggestion';
+            mealElement.textContent = `${meal} Suggestion`;
+            mealSuggestionsContainer.appendChild(mealElement);
+
+            // Create corresponding column in content area
+            const columnElement = document.createElement('div');
+            columnElement.className = 'meal-column';
+            
+            // Create 5 boxes for each meal suggestion
+            for (let i = 0; i < 5; i++) {
+                const boxElement = document.createElement('div');
+                boxElement.className = 'meal-box';
+                boxElement.textContent = `${meal} Option ${i + 1}`;
+                columnElement.appendChild(boxElement);
+            }
+
+            contentArea.appendChild(columnElement);
+        });
+
+        // Navigation menu functionality
+        const accountBtn = document.getElementById('accountBtn');
+        const navMenu = document.getElementById('navMenu');
+        const overlay = document.getElementById('overlay');
+
+        // Toggle navigation menu
+        accountBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('open');
+            overlay.style.display = navMenu.classList.contains('open') ? 'block' : 'none';
+        });
+
+        // Close navigation menu when clicking outside
+        overlay.addEventListener('click', () => {
+            navMenu.classList.remove('open');
+            overlay.style.display = 'none';
+        });
+
+        // Navigation menu item click handler
+        navMenu.querySelectorAll('li').forEach(item => {
+            item.addEventListener('click', () => {
+                // Remove active class from all items
+                navMenu.querySelectorAll('li').forEach(li => li.classList.remove('active'));
+                // Add active class to clicked item
+                item.classList.add('active');
+                // Here you can add logic to navigate to different pages
+                console.log(`Navigating to: ${item.dataset.page}`);
+                // Close the menu after selection
+                navMenu.classList.remove('open');
+                overlay.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>

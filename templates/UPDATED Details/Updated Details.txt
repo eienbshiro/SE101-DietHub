@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthHub Details</title>
+    <style>
+        @import url("https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css");
+        @import url("https://fonts.googleapis.com/css?family=Kanit:400,700,800|Istok+Web:400|Kumbh+Sans:400");
+
+        * {
+            -webkit-font-smoothing: antialiased;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            height: 100%;
+        }
+
+        button:focus-visible {
+            outline: 2px solid #4a90e2 !important;
+            outline: -webkit-focus-ring-color auto 5px !important;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        @font-face {
+            font-family: "Kokoro-Regular";
+            src: url("https://anima-uploads.s3.amazonaws.com/projects/65133c87dabf3a1a0d271ffa/fonts/kokoro-regular.ttf") format("truetype");
+        }
+
+        .DETAILS-CLYDE-JARED {
+            background-color: #181a18;
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .DETAILS-CLYDE-JARED .overlap-wrapper {
+            background-color: #181a18;
+            overflow: hidden;
+            border: 1px solid #000000;
+            width: 1480px;
+            height: 1024px;
+        }
+
+        .DETAILS-CLYDE-JARED .overlap {
+            position: relative;
+            width: 1820px;
+            height: 1024px;
+        }
+
+        .DETAILS-CLYDE-JARED .smokey-background {
+            position: absolute;
+            width: 1169px;
+            height: 1024px;
+            top: 0;
+            left: 311px;
+            object-fit: cover;
+        }
+
+        .DETAILS-CLYDE-JARED .navigation-bar {
+            position: absolute;
+            width: 310px;
+            height: 904px;
+            top: 120px;
+            left: -310px; /* Start off-screen */
+            background-color: #202922;
+            transition: left 0.3s ease;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .DETAILS-CLYDE-JARED .navigation-bar.active {
+            left: 0; /* Slide in when active */
+        }
+
+        .DETAILS-CLYDE-JARED .task-bar {
+            position: absolute;
+            width: 1820px;
+            height: 120px;
+            top: 0;
+            left: 0;
+            background-color: #181b18;
+        }
+
+        .DETAILS-CLYDE-JARED .hub-label {
+            position: absolute;
+            width: 216px;
+            top: 21px;
+            left: 124px;
+            font-family: "Kanit", Helvetica;
+            font-weight: 800;
+            color: #28bf55;
+            font-size: 48px;
+            letter-spacing: 0;
+            line-height: normal;
+        }
+
+        .DETAILS-CLYDE-JARED .healt-label {
+            position: absolute;
+            width: 104px;
+            top: 21px;
+            left: 246px;
+            font-family: "Kanit", Helvetica;
+            font-weight: 800;
+            color: #ffffff;
+            font-size: 48px;
+            letter-spacing: 0;
+            line-height: normal;
+        }
+
+        .DETAILS-CLYDE-JARED .account {
+            position: absolute;
+            width: 69px;
+            height: 66px;
+            top: 27px;
+            left: 1353px;
+        }
+
+        .DETAILS-CLYDE-JARED .overlap-group {
+            position: relative;
+            width: 67px;
+            height: 66px;
+            background-color: #ffffff;
+            border-radius: 33.5px / 33px;
+        }
+
+        .DETAILS-CLYDE-JARED .account-label {
+            position: absolute;
+            width: 57px;
+            top: 22px;
+            left: 5px;
+            font-family: "Istok Web", Helvetica;
+            font-weight: 400;
+            color: #00530f;
+            font-size: 15px;
+            text-align: center;
+            letter-spacing: 0;
+            line-height: normal;
+        }
+
+        .DETAILS-CLYDE-JARED .searchbar-field {
+            position: absolute;
+            width: 396px;
+            height: 52px;
+            top: 34px;
+            left: 919px;
+            background-color: #121412;
+            border-radius: 80px;
+            border: 0.5px solid #ffffff;
+            color: #ffffff;
+            font-family: "Istok Web", Helvetica;
+            font-size: 16px;
+            padding: 0 20px;
+        }
+
+        .DETAILS-CLYDE-JARED .details-label {
+            position: absolute;
+            width: 500px;
+            top: 150px;
+            left: 380px;
+            font-family: "Kanit", Helvetica;
+            font-weight: 700;
+            color: #ffffff;
+            font-size: 48px;
+            letter-spacing: 0;
+            line-height: normal;
+        }
+
+        .DETAILS-CLYDE-JARED .rectangle {
+            position: absolute;
+            width: 1040px;
+            height: 710px;
+            top: 254px;
+            left: 380px;
+            background-color: #202922;
+            border-radius: 32px;
+            border: 0.5px solid #ffffff;
+        }
+
+        .DETAILS-CLYDE-JARED .taskbar-line {
+            position: absolute;
+            width: 1480px;
+            height: 1px;
+            top: 120px;
+            left: 0;
+        }
+
+        .DETAILS-CLYDE-JARED .img {
+            position: absolute;
+            width: 1px;
+            height: 904px;
+            top: 120px;
+            left: 309px;
+        }
+
+        .DETAILS-CLYDE-JARED .menu-button {
+            position: absolute;
+            width: 45px;
+            height: 45px;
+            top: 37px;
+            left: 45px;
+            cursor: pointer;
+            z-index: 101;
+        }
+
+        .DETAILS-CLYDE-JARED .age-field,
+        .DETAILS-CLYDE-JARED .height-field {
+            position: absolute;
+            width: 264px;
+            height: 70px;
+            background-color: #ffffff;
+            border-radius: 9px;
+            border: none;
+            font-family: "Kokoro-Regular", Helvetica;
+            font-size: 24px;
+            padding: 0 15px;
+            color: #121412;
+        }
+
+        .DETAILS-CLYDE-JARED .age-field {
+            top: 356px;
+            left: 456px;
+        }
+
+        .DETAILS-CLYDE-JARED .height-field {
+            top: 356px;
+            left: 1062px;
+        }
+
+        .DETAILS-CLYDE-JARED .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            color: #ffffff;
+            font-family: "Kumbh Sans", Helvetica;
+            font-size: 24px;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+
+        .DETAILS-CLYDE-JARED .nav-item:hover {
+            background-color: #2a332d;
+        }
+
+        .DETAILS-CLYDE-JARED .nav-icon {
+            width: 30px;
+            height: 30px;
+            margin-right: 15px;
+        }
+
+        .DETAILS-CLYDE-JARED .logout-item {
+            margin-top: auto; /* Pushes logout to bottom */
+            margin-bottom: 20px;
+        }
+
+        .DETAILS-CLYDE-JARED .dietary-preference,
+        .DETAILS-CLYDE-JARED .gender-field,
+        .DETAILS-CLYDE-JARED .activity-level-combo,
+        .DETAILS-CLYDE-JARED .diseases-if-any {
+            position: absolute;
+            width: 872px;
+            height: 70px;
+        }
+
+        .DETAILS-CLYDE-JARED .gender-field {
+            width: 264px;
+            top: 356px;
+            left: 760px;
+        }
+
+        .DETAILS-CLYDE-JARED .dietary-preference {
+            top: 476px;
+            left: 456px;
+        }
+
+        .DETAILS-CLYDE-JARED .activity-level-combo {
+            top: 596px;
+            left: 456px;
+        }
+
+        .DETAILS-CLYDE-JARED .diseases-if-any {
+            top: 716px;
+            left: 456px;
+        }
+
+        .DETAILS-CLYDE-JARED select {
+            width: 100%;
+            height: 100%;
+            background-color: #ffffff;
+            border-radius: 9px;
+            border: none;
+            font-family: "Kokoro-Regular", Helvetica;
+            font-size: 24px;
+            padding: 0 15px;
+            color: #121412;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23131313%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px top 50%;
+            background-size: 12px auto;
+        }
+
+        .DETAILS-CLYDE-JARED .generate-button {
+            position: absolute;
+            width: 300px;
+            height: 57px;
+            top: 860px;
+            left: 750px;
+            background-color: #28bf55;
+            border-radius: 11px;
+            border: none;
+            font-family: "Kanit", Helvetica;
+            font-weight: 400;
+            color: #ffffff;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .DETAILS-CLYDE-JARED .generate-button:hover {
+            background-color: #23a64a;
+        }
+    </style>
+</head>
+<body>
+    <div class="DETAILS-CLYDE-JARED">
+        <div class="overlap-wrapper">
+            <div class="overlap">
+                <img class="smokey-background" src="https://c.animaapp.com/0tp1hMJt/img/smokey-background.png" alt="Smokey Background" />
+                <div class="navigation-bar" id="navBar">
+                    <a href="#" class="nav-item">
+                        <img class="nav-icon" src="https://c.animaapp.com/0tp1hMJt/img/home-icon@2x.png" alt="Home Icon" />
+                        Home
+                    </a>
+                    <a href="#" class="nav-item">
+                        <img class="nav-icon" src="https://c.animaapp.com/0tp1hMJt/img/insert-icon@2x.png" alt="Insert Icon" />
+                        Insert
+                    </a>
+                    <a href="#" class="nav-item logout-item">
+                        <img class="nav-icon" src="https://c.animaapp.com/0tp1hMJt/img/logout-icon@2x.png" alt="Logout Icon" />
+                        Log Out
+                    </a>
+                </div>
+                <div class="task-bar"></div>
+                <div class="hub-label">Healt</div>
+                <div class="healt-label">Hub</div>
+                <div class="account">
+                    <div class="overlap-group"><div class="account-label">Account</div></div>
+                </div>
+                <input type="text" class="searchbar-field" placeholder="Search...">
+                <div class="details-label">Update Details</div>
+                <div class="rectangle"></div>
+                <img class="taskbar-line" src="https://c.animaapp.com/0tp1hMJt/img/taskbar-line.svg" alt="Taskbar Line" />
+                <img class="img" src="https://c.animaapp.com/0tp1hMJt/img/line-10.svg" alt="Vertical Line" />
+                <img class="menu-button" src="https://c.animaapp.com/0tp1hMJt/img/menu-button@2x.png" alt="Menu Button" id="menuButton" />
+                <input type="text" class="age-field" placeholder="Age">
+                <select class="gender-field">
+                    <option value="" disabled selected>Gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="female">Prefer not to say</option>
+                </select>
+                <input type="text" class="height-field" placeholder="Height">
+                <div class="dietary-preference">
+                    <select>
+                        <option value="" disabled selected>Dietary Preference</option>
+                        <option value="vegetarian">Vegetarian</option>
+                        <option value="omnivore">Omnivore</option>
+                        <option value="vegan">Vegan</option>
+                        <option value="pescatarian">Pescatarian</option>
+                    </select>
+                </div>
+                <div class="activity-level-combo">
+                    <select>
+                        <option value="" disabled selected>Activity Level</option>
+                        <option value="sedentary">Sedentary</option>
+                        <option value="lightly_active">Lightly Active</option>
+                        <option value="moderately_active">Moderately Active</option>
+                        <option value="very_active">Very Active</option>
+                    </select>
+                </div>
+                <div class="diseases-if-any">
+                    <select>
+                        <option value="" disabled selected>Diseases (if any)</option>
+                        <option value="diabetes">Diabetes</option>
+                        <option value="acne">Acne</option>
+                        <option value="weight_gain">Weight Gain</option>
+                        <option value="hypertension">Hypertension</option>
+                        <option value="heart_disease">Heart Disease</option>
+                    </select>
+                </div>
+                <button class="generate-button">Update and Generate</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuButton = document.getElementById('menuButton');
+            const navBar = document.getElementById('navBar');
+            
+            menuButton.addEventListener('click', function() {
+                navBar.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>
